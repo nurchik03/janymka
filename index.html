@@ -249,7 +249,7 @@ footer{text-align:center;color:#7d6b91;padding:0 0 40px;font-family:var(--pixel)
 <div class="modal" id="winModal" hidden>
   <div class="win-title">🏆 Ты прошла нашу историю!</div>
   <div class="win-sub">Собрано сердечек: <b id="winN"></b></div>
-  <div class="polaroid big"><img src="photos/12.jpg" alt=""><div class="cap">kiss here 💋</div></div>
+  <div class="polaroid big"><img src="12.jpg" alt=""><div class="cap">kiss here 💋</div></div>
   <button class="btn" id="openMem">Открыть наши моменты 📸</button>
 </div>
 
@@ -378,7 +378,6 @@ function spr(rows,pal,x,y,scale=1){
     for(let c=0;c<row.length;c++){const k=row[c]; if(k!=='.'&&pal[k]) R(x+c*scale,y+r*scale,scale,scale,pal[k]);}}
 }
 function drawChar(o,cam){
-  // o: {type:'girl'|'boy', pal, x, y(ноги), frame, sit, lying}
   const girl=o.type==='girl';
   const top=girl?GIRL_TOP:BOY_TOP;
   const legs=o.sit?SIT_LEGS:(girl?GIRL_LEGS:BOY_LEGS)[o.frame||0];
@@ -388,7 +387,6 @@ function drawChar(o,cam){
     ctx.save(); ctx.translate(Math.round(sx-11),Math.round(o.y)); ctx.rotate(-Math.PI/2);
     spr(rows,o.pal,0,0); ctx.restore(); return;
   }
-  // тень
   if(!o.sit) R(sx-5,GROUND+1,10,2,'rgba(0,0,0,.25)');
   spr(rows,o.pal,Math.round(sx-6),Math.round(o.y-rows.length));
 }
@@ -471,7 +469,6 @@ function text(s,x,y,c,size=9){ctx.fillStyle=c;ctx.font=`bold ${size}px "Pixelify
 
 function drawProps(e){
   const n=e.night, c=cam, vis=(a,b)=>b-c>-20&&a-c<W+20;
-  // 1. колледж
   if(vis(140,330)){
     R(150-c,GROUND-100,170,100,'#ecd5b3');R(144-c,GROUND-108,182,10,'#b5574b');
     for(let i=0;i<6;i++)for(let j=0;j<2;j++){R(160+i*26-c,GROUND-90+j*24,16,14,'#7a6a5a');R(161+i*26-c,GROUND-89+j*24,14,12,'#9fd3f2');}
@@ -479,7 +476,6 @@ function drawProps(e){
     R(222-c,GROUND-32,26,32,'#7a4b33');R(234-c,GROUND-32,2,32,'#5a3523');
   }
   tree(60,n);tree(370,n);tree(660,n);
-  // 2. sony
   if(vis(820,1110)){
     R(820-c,GROUND-92,290,92,'#4a2f55');R(820-c,GROUND-92,290,4,'#2f1d38');
     const blink=Math.floor(t/30)%2;
@@ -489,43 +485,36 @@ function drawProps(e){
     R(915-c,GROUND-24,26,24,'#2b1d33');
     R(990-c,GROUND-34,110,12,'#963f5b');R(990-c,GROUND-22,110,22,'#b0506e');
   }
-  // 3. переписка
   if(vis(1480,1540)){
     R(1490-c,GROUND-94,44,82,'#222');R(1494-c,GROUND-90,36,70,'#f7a1c4');R(1494-c,GROUND-90,36,8,'#c86bff');
     spr(HEART,P_HEART,1505-c,GROUND-70,2);
     ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(1507-c,GROUND-48);ctx.lineTo(1507-c,GROUND-36);ctx.lineTo(1518-c,GROUND-42);ctx.fill();
   }
-  // 4. chatgpt
   if(vis(1900,2010)){
     R(1910-c,GROUND-92,100,92,'#1f2448');R(1930-c,GROUND-80,26,22,'#3a4070');R(1932-c,GROUND-78,22,18,'#0b0f24');
     R(1968-c,GROUND-26,44,4,'#8a5a3c');R(1970-c,GROUND-22,3,22,'#6b4430');R(2007-c,GROUND-22,3,22,'#6b4430');
     R(1974-c,GROUND-30,32,4,'#c0c4cc');R(1977-c,GROUND-52,26,22,'#c0c4cc');R(1979-c,GROUND-50,22,18,'#10a37f');
     text('GPT',1990-c,GROUND-38,'#fff',7);
   }
-  // кровать (ночное сообщение)
   if(vis(2200,2290)){
     R(2200-c,GROUND-92,100,92,'#1a1e3d');
     R(2215-c,GROUND-22,60,4,'#6b4a3a');R(2215-c,GROUND-14,60,14,'#6b4a3a');R(2215-c,GROUND-30,4,30,'#6b4a3a');R(2271-c,GROUND-26,4,26,'#6b4a3a');
     R(2219-c,GROUND-18,52,4,'#f0e6ff');R(2219-c,GROUND-22,10,5,'#fff');
     const z=Math.floor(t/40)%3; for(let i=0;i<=z;i++) text('z',2238-c+i*6,GROUND-30-i*8,'#bcd0ff',7+i*2);
   }
-  // 5. утро — солнце
   if(vis(2340,2700)){ctx.fillStyle='#ffd36b';ctx.beginPath();ctx.arc(2560-c*1+ (c-2400)*.5,60,22,0,7);ctx.fill();}
-  // 6. двор
   if(n>.2){ [2700,2920,3060].forEach(x=>lamp(x,n)); }
   tree(2740,n,true);tree(2990,n,true);tree(2470,n);tree(2620,n);
   if(vis(2830,2890)){
     R(2832-c,GROUND-22,56,3,'#b07a44');R(2832-c,GROUND-17,56,3,'#b07a44');
     R(2834-c,GROUND-10,52,3,'#c98b4f');R(2836-c,GROUND-8,2,8,'#5a3a22');R(2882-c,GROUND-8,2,8,'#5a3a22');
   }
-  // 7. кино
   if(vis(3300,3470)){
     R(3300-c,GROUND-112,170,112,'#2b1a45');R(3320-c,GROUND-98,130,22,'#ffcf5a');text('КИНО',3385-c,GROUND-82,'#8a1c3c',14);
     for(let i=0;i<17;i++) R(3321+i*8-c,GROUND-101,3,3,((i+Math.floor(t/10))%2)?'#fff':'#ff6fa3');
     R(3360-c,GROUND-38,50,38,'#140d22');R(3384-c,GROUND-38,2,38,'#2b1a45');
     R(3308-c,GROUND-62,20,28,'#ff6fa3');R(3442-c,GROUND-62,20,28,'#6fc3ff');
   }
-  // 8. автоматы
   if(vis(3800,4000)){
     R(3800-c,GROUND-100,200,100,'#3a1f52');text('ИГРЫ',3900-c,GROUND-84,(Math.floor(t/20)%2)?'#ff7ad9':'#ffb3ec',13);
     [[3870,'#ff5c9a','#d94482'],[3940,'#5cc8ff','#3a9fd9']].forEach(([x,a,b])=>{
@@ -535,7 +524,6 @@ function drawProps(e){
       R(x-c,GROUND-28,40,6,b);R(x+28-c,GROUND-34,2,6,'#222');R(x+27-c,GROUND-36,4,3,'#ff3b3b');
     });
   }
-  // финал — большое сердце
   if(vis(4280,4380)){
     const s=1+Math.sin(t/10)*.06, sc=Math.round(6*s);
     spr(HEART,P_HEART,4330-c-3.5*sc,GROUND-120,sc);
@@ -552,15 +540,12 @@ function draw(){
     ctx.fillStyle=e.top;ctx.beginPath();ctx.arc(326,29,9,0,7);ctx.fill(); }
   if(e.night<.6) CLOUDS.forEach(cl=>{const x=((cl.x-cam*.15)%(W+80)+W+80)%(W+80)-40;ctx.fillStyle=`rgba(255,255,255,${.8*(1-e.night)})`;
     ctx.fillRect(x,cl.y,cl.w,6);ctx.fillRect(x+6,cl.y-4,cl.w-14,4);});
-  // скайлайн
   const bc=mix('#b9a6d8','#141833',e.night);
   SKY.forEach(b=>{const x=b.x-cam*.35;if(x<-40||x>W)return;R(x,GROUND-b.h,b.w,b.h,bc);
     if(e.night>.5)b.win.forEach((on,i)=>{if(on)R(x+3+(i%3)*6,GROUND-b.h+5+Math.floor(i/3)*8,2,3,'rgba(255,214,120,.8)')});});
   drawProps(e);
-  // земля
   R(0,GROUND,W,H-GROUND,e.ground);R(0,GROUND,W,2,'rgba(255,255,255,.18)');
   for(let x=-(cam%16);x<W;x+=16)R(x,GROUND+8,6,2,'rgba(0,0,0,.12)');
-  // препятствия
   SOLIDS.forEach(s=>{const sx=s.x-cam;if(sx<-30||sx>W+30)return;const y=GROUND-s.h;
     if(s.k==='crate'){R(sx,y,s.w,s.h,'#a5713f');R(sx,y,s.w,2,'#c48a50');R(sx+s.w/2-1,y,2,s.h,'#7d532c');if(s.h>16)R(sx,y+s.h/2,s.w,2,'#7d532c');}
     if(s.k==='bush'){R(sx,y+3,s.w,s.h-3,'#3f8f4f');R(sx+3,y,s.w-6,4,'#4fa860');}
@@ -568,22 +553,17 @@ function draw(){
     if(s.k==='cone'){R(sx,y+s.h-3,s.w,3,'#e05a2a');R(sx+2,y+3,s.w-4,s.h-6,'#ff7a3a');R(sx+2,y+7,s.w-4,2,'#fff');R(sx+4,y,2,3,'#ff7a3a');}
   });
   PLATS.forEach(p=>{const sx=p.x-cam;if(sx<-50||sx>W+50)return;R(sx,p.y,p.w,6,'#fff');R(sx+4,p.y-3,p.w-8,3,'#fff');R(sx,p.y+5,p.w,1,'#e3d2f0');});
-  // предметы
   ITEMS.forEach(it=>{if(it.got)return;const sx=it.x-cam;if(sx<-10||sx>W+10)return;const y=it.y+Math.sin(t/12+it.x)*2;
     if(it.type==='heart')spr(HEART,P_HEART,sx-3,y-3);else if(it.type==='pad')spr(PAD,P_PAD,sx-4,y-2);else spr(MSG,P_MSG,sx-4,y-3);});
-  // NPC
   NPCS.forEach(o=>{if(o.hidden)return;const sx=o.x-cam;if(sx<-30||sx>W+30)return;
     const y=o.lying?o.yOff:(o.sit?GROUND-4:GROUND-(o.bounce?Math.abs(Math.sin(t/8))*10:0));
     drawChar({...o,y,frame:0},cam);
     if(o.bounce)text('!',o.x-cam,y-28,'#ff3b6b',12);
   });
-  // спутник Нурс
   if(follower){const f=hist[Math.max(0,hist.length-16)]||{x:P.x-16,y:P.y,frame:0};
     drawChar({type:'boy',pal:P_NURS,x:f.x,y:f.y,frame:f.frame},cam);}
-  // игрок
   if(P.sit) drawChar({type:'girl',pal:P_AIS,x:P.x+1,y:GROUND-3,sit:true},cam);
   else drawChar({type:'girl',pal:P_AIS,x:P.x,y:P.y,frame:P.frame},cam);
-  // частицы
   parts.forEach(p=>spr(HEART,P_HEART,p.x-cam-3,p.y,1));
 }
 
@@ -612,21 +592,16 @@ function update(dt){
     const land=(x,w,top)=>{if(P.vy>=0&&oy<=top+.01&&P.y>=top&&P.x+5>x&&P.x-5<x+w){P.y=top;P.vy=0;P.on=true;}};
     SOLIDS.forEach(s=>land(s.x,s.w,GROUND-s.h)); PLATS.forEach(p=>land(p.x,p.w,p.y));
   }
-  // анимация
   if(!P.on)P.frame=1; else if(dir){P.anim+=dt;P.frame=1+Math.floor(P.anim/8)%2;} else P.frame=0;
   if(follower&&(P.x!==ox||P.y!==oy)){hist.push({x:P.x,y:P.y,frame:P.frame});if(hist.length>40)hist.shift();}
   else if(follower&&hist.length){hist[hist.length-1].frame=0;hist.forEach(h=>h.frame=0);}
-  // предметы
   ITEMS.forEach(it=>{if(!it.got&&Math.abs(it.x-P.x)<9&&it.y>P.y-24&&it.y<P.y+4){it.got=true;got++;sCollect();
     parts.push({x:it.x,y:it.y-6,life:40});}});
   parts.forEach(p=>{p.y-=.6*dt;p.life-=dt;});parts=parts.filter(p=>p.life>0);
   if((P.sit||finale)&&Math.random()<.06*dt)parts.push({x:P.x+(finale?(Math.random()*120-60):8),y:P.y-30,life:70});
-  // камера
   const target=Math.max(0,Math.min(WORLD_END-W,P.x-150));
   cam+=(target-cam)*Math.min(1,.12*dt);
-  // глава
   const zi=zoneAt(P.x); if(zi!==zoneIdx){zoneIdx=zi;showBanner(ZONES[zi].ch);}
-  // станции
   if(mode==='play') for(const s of STATIONS){ if(!s.done&&P.x>=s.x){s.done=true;runStation(s);break;} }
   $('#hud').textContent='❤ '+got+'/'+TOTAL;
 }
@@ -660,7 +635,7 @@ $('#dlg').addEventListener('click',()=>advance&&advance());
 cv.addEventListener('click',()=>advance&&advance());
 
 function showMemory(src,cap){return new Promise(r=>{
-  $('#memImg').src='photos/'+src;$('#memCap').textContent=cap;$('#memModal').hidden=false;sWin();
+  $('#memImg').src=src;$('#memCap').textContent=cap;$('#memModal').hidden=false;sWin();
   $('#memNext').onclick=()=>{$('#memModal').hidden=true;r();};
 });}
 function phoneScene(title,steps){return new Promise(async done=>{
@@ -828,13 +803,13 @@ function buildGallery(){
   const tl=$('#timeline');
   PHOTOS.forEach(([f,cap],i)=>{
     const d=document.createElement('div');d.className='gitem';d.style.setProperty('--r',((i*37)%7-3)+'deg');
-    d.innerHTML=`<div class="polaroid"><div class="tape"></div><img loading="lazy" src="photos/${f}" alt=""><div class="cap">${cap}</div></div>`;
+    d.innerHTML=`<div class="polaroid"><div class="tape"></div><img loading="lazy" src="${f}" alt=""><div class="cap">${cap}</div></div>`;
     d.onclick=()=>openLb(i);tl.appendChild(d);
   });
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
   tl.querySelectorAll('.gitem').forEach(g=>io.observe(g));
 }
-function openLb(i){lbI=(i+PHOTOS.length)%PHOTOS.length;$('#lbImg').src='photos/'+PHOTOS[lbI][0];$('#lbCap').textContent=PHOTOS[lbI][1];$('#lb').hidden=false;}
+function openLb(i){lbI=(i+PHOTOS.length)%PHOTOS.length;$('#lbImg').src=PHOTOS[lbI][0];$('#lbCap').textContent=PHOTOS[lbI][1];$('#lb').hidden=false;}
 $('#lbClose').onclick=()=>$('#lb').hidden=true;
 $('#lbPrev').onclick=()=>openLb(lbI-1);$('#lbNext').onclick=()=>openLb(lbI+1);
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true;});
